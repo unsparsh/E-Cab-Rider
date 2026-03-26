@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and mobility stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "memberSince": { "type": "string" },
+        "tier": { "type": "string", "enum": ["Elite Voyager", "Pioneer", "Member"] },
+        "totalCO2Saved": { "type": "number" },
+        "cleanMiles": { "type": "number" },
+        "nextMilestone": { "type": "string" },
+        "milestoneProgress": { "type": "number" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "A ride-sharing trip record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "destination": { "type": "string" },
+        "pickupPoint": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "cost": { "type": "number" },
+        "vehicleType": { "type": "string" },
+        "co2Saved": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "in-transit", "requested"] }
+      },
+      "required": ["userId", "destination", "timestamp", "cost"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Available vehicle tiers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "seats": { "type": "string" },
+        "price": { "type": "number" },
+        "co2Saved": { "type": "number" },
+        "eta": { "type": "number" },
+        "image": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/trips/{tripId}": {
+      "schema": "Trip",
+      "description": "Trip history records."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Available vehicles."
+    }
+  }
+}

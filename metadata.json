@@ -1,0 +1,5 @@
+{
+  "name": "ION VELOCITY",
+  "description": "Premium electric mobility experience with real-time tracking and sustainable ride-sharing.",
+  "requestFramePermissions": ["geolocation"]
+}
